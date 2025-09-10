@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model MenuGroup {
+  id        BigInt       @id @default(autoincrement())
+  name      String       @unique
+  menu_item MenuItem[]
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model MenuItem {
+  id              BigInt      @id @default(autoincrement())
+  name            String      @unique
+  image_src       String      @unique
+  price           Float       @default(0) @db.Real
+  note            String      @default("")
+  menu_group_id   BigInt
+  order_items     OrderItem[]
+
+  menu_group      MenuGroup   @relation(fields: [menu_group_id], references: [id])
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model Customer {
+  id           BigInt   @id @default(autoincrement())
+  created_at   DateTime @default(now()) @db.Timestamptz(6)
+  first_name   String
+  last_name    String
+  country      String?   @default("\"USA\"")
+  state        String
+  city         String
+  zipcode      String
+  address      String
+  phone_number String
+  orders       Order[]
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model Order {
+  id                      BigInt     @id @default(autoincrement())
+  created_at              DateTime   @default(now()) @db.Timestamptz(6)
+  customer_id             BigInt
+  status                  String
+  order_total             Float      @db.Real
+  order_note              String     @default("")
+  contact_method          String
+  newsletter_subscription Boolean
+  order_items             OrderItem[]
+
+  customer                Customer? @relation(fields: [customer_id], references: [id], onDelete: Restrict)
+}
+
+model OrderItem {
+  id           BigInt    @id @default(autoincrement())
+  order_id     BigInt
+  menu_item_id BigInt
+  name         String   
+  price        Float    
+  quantity     Int       @default(1)
+
+  order        Order     @relation(fields: [order_id], references: [id])
+  menu_item    MenuItem? @relation(fields: [menu_item_id], references: [id])
+
+  @@unique([order_id, menu_item_id]) // optional: prevent duplicate items in the same order
+}
+
+
