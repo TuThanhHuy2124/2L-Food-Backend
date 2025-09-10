@@ -10,9 +10,9 @@ datasource db {
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model MenuGroup {
-  id        BigInt       @id @default(autoincrement())
-  name      String       @unique
-  menu_item MenuItem[]
+  id         BigInt       @id @default(autoincrement())
+  name       String       @unique
+  menu_items MenuItem[]
 }
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
@@ -58,7 +58,7 @@ model Order {
   newsletter_subscription Boolean
   order_items             OrderItem[]
 
-  customer                Customer? @relation(fields: [customer_id], references: [id], onDelete: Restrict)
+  customer                Customer @relation(fields: [customer_id], references: [id])
 }
 
 model OrderItem {
