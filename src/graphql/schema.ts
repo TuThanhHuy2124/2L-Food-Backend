@@ -5,17 +5,17 @@ import { orderTypeDefs } from "./types/order";
 import { scalarTypeDefs } from "./types/scalars";
 
 export const typeDefs = gql`
-  ${scalarTypeDefs}
+    ${scalarTypeDefs}
 
-  type Query {
-    _empty: String
-  }
+    type Query {
+        _empty: String
+    }
 
-  type Mutation {
-    _empty: String
-  }
+    type Mutation {
+        _empty: String
+    }
 
-  ${customerTypeDefs}
-  ${menuTypeDefs}
-  ${orderTypeDefs}
+    ${customerTypeDefs}
+    ${menuTypeDefs}
+    ${orderTypeDefs}
 `;

@@ -1,5 +1,5 @@
 // src/resolvers.ts
-import { prisma } from "../context";
+import { prisma } from "../../prisma";
 import { scalarResolvers } from "../types/scalars";
 
 export const menuResolvers = {
