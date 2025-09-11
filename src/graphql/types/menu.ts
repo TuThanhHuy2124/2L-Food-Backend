@@ -14,6 +14,7 @@ export const menuTypeDefs = gql`
         price: Float!
         note: String
         menu_group_id: BigInt!
+        quantity: Int!
     }
 
     extend type Query {
@@ -38,6 +39,7 @@ export const menuTypeDefs = gql`
             price: Float!
             note: String!
             menu_group_id: BigInt!
+            quantity: Int!
         ): MenuItem
 
         modifyMenuItem(
@@ -47,6 +49,7 @@ export const menuTypeDefs = gql`
             price: Float
             note: String
             menu_group_id: ID
+            quantity: Int!
         ): MenuItem
 
         deleteMenuItem(

@@ -51,12 +51,14 @@ export const menuResolvers = {
                 price,
                 note,
                 menu_group_id,
+                quantity,
             }: {
                 name: string;
                 image_src: string;
                 price: number;
                 note: string;
                 menu_group_id: number;
+                quantity: number;
             }
         ) => {
             return prisma.menuItem.create({
@@ -66,6 +68,7 @@ export const menuResolvers = {
                     price,
                     note,
                     menu_group_id,
+                    quantity,
                 },
             });
         },
@@ -79,6 +82,7 @@ export const menuResolvers = {
                 price,
                 note,
                 menu_group_id,
+                quantity,
             }: {
                 id: number;
                 name?: string;
@@ -86,6 +90,7 @@ export const menuResolvers = {
                 price?: number;
                 note?: string;
                 menu_group_id?: number;
+                quantity?: number;
             }
         ) => {
             return prisma.menuItem.update({
@@ -96,6 +101,7 @@ export const menuResolvers = {
                     price,
                     note,
                     menu_group_id,
+                    quantity
                 },
             });
         },
