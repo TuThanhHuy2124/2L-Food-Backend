@@ -25,8 +25,7 @@ export const scalarResolvers = {
         name: "BigInt",
         description: "Custom scalar for BigInt values",
         serialize(value: bigint | number | string) {
-            // convert BigInt to string for JSON
-            return value.toString();
+            return Number(value);
         },
         parseValue(value: string | number) {
             return BigInt(value);

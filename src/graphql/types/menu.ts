@@ -48,7 +48,7 @@ export const menuTypeDefs = gql`
             image_src: String
             price: Float
             note: String
-            menu_group_id: ID
+            menu_group_id: BigInt
             quantity: Int!
         ): MenuItem
 

@@ -1,0 +1,11 @@
+id,name,image_src,price,note,menu_group_id,quantity
+1,Spring Rolls,1.png,5.99,Crispy vegetarian rolls,1,100
+2,Chicken Wings,2.png,8.49,Spicy buffalo wings,1,50
+3,Grilled Salmon,3.png,18.99,Served with lemon butter sauce,2,30
+4,Cheeseburger,4.png,12.49,Served with fries,2,70
+5,Caesar Salad,5.png,9.99,Fresh romaine with parmesan,1,90
+6,Tomato Soup,6.png,6.49,Served with croutons,1,60
+7,Spaghetti Bolognese,7.png,14.99,Classic Italian pasta,2,40
+8,Tiramisu,8.png,7.99,Authentic Italian dessert,2,80
+9,Lemonade,9.png,3.99,Freshly squeezed,1,120
+10,Steak Special,10.png,24.99,Limited-time offer,2,25

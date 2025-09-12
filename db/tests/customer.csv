@@ -1,0 +1,11 @@
+first_name,last_name,country,state,city,zipcode,address,phone_number,contact_method,newsletter_subscription
+John,Doe,USA,CA,Irvine,92617,123 Main St,5551231111,Phone Call,true
+Jane,Smith,USA,CA,Los Angeles,90001,456 Oak Ave,5551232222,Text Message,false
+Michael,Brown,USA,TX,Austin,73301,789 Pine Rd,5551233333,Phone Call,true
+Emily,Johnson,USA,NY,New York,10001,101 Elm St,5551234444,Text Message,false
+David,Williams,USA,WA,Seattle,98101,202 Maple Ave,5551235555,Phone Call,true
+Sarah,Miller,USA,IL,Chicago,60601,303 Cedar Blvd,5551236666,Text Message,false
+Chris,Wilson,USA,FL,Miami,33101,404 Birch Ct,5551237777,Phone Call,true
+Amanda,Moore,USA,NV,Las Vegas,89101,505 Palm St,5551238888,Phone Call,true
+Daniel,Taylor,USA,AZ,Phoenix,85001,606 Spruce Ln,5551239999,Text Message,false
+Karen,Anderson,USA,CO,Denver,80201,707 Willow Dr,5551230000,Text Message,false

@@ -1,5 +1,7 @@
 // src/resolvers.ts
 import { prisma } from "../../prisma";
+import { CustomerInput } from "../types/customer";
+import { OrderItemInput } from "../types/order";
 import { scalarResolvers } from "../types/scalars";
 
 export const customerResolvers = {
@@ -20,7 +22,7 @@ export const customerResolvers = {
     },
 
     Mutation: {
-        addCustomer: async (
+        addCustomerAndOrder: async (
             _: any,
             {
                 first_name,
@@ -30,15 +32,10 @@ export const customerResolvers = {
                 zipcode,
                 address,
                 phone_number,
-            }: {
-                first_name: string;
-                last_name: string;
-                state: string;
-                city: string;
-                zipcode: string;
-                address: string;
-                phone_number: string;
-            }
+                contact_method,
+                newsletter_subscription,
+                orders,
+            }: CustomerInput
         ) => {
             return prisma.customer.create({
                 data: {
@@ -49,7 +46,22 @@ export const customerResolvers = {
                     zipcode,
                     address,
                     phone_number,
+                    contact_method,
+                    newsletter_subscription,
+                    orders: {
+                        create: orders.map((order) => ({
+                            status: order.status,
+                            order_total: order.order_total,
+                            order_note: order.order_note,
+                            order_items: {
+                                create: order.order_items.map((item) => ({
+                                    ...item,
+                                })),
+                            },
+                        })),
+                    },
                 },
+                include: { orders: { include: { order_items: true } } },
             });
         },
 
@@ -64,6 +76,8 @@ export const customerResolvers = {
                 zipcode,
                 address,
                 phone_number,
+                contact_method,
+                newsletter_subscription,
             }: {
                 id: number;
                 first_name: string;
@@ -73,6 +87,8 @@ export const customerResolvers = {
                 zipcode: string;
                 address: string;
                 phone_number: string;
+                contact_method: string;
+                newsletter_subscription: boolean;
             }
         ) => {
             return prisma.customer.update({
@@ -85,6 +101,8 @@ export const customerResolvers = {
                     zipcode,
                     address,
                     phone_number,
+                    contact_method,
+                    newsletter_subscription,
                 },
             });
         },

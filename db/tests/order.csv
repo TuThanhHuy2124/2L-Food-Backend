@@ -1,0 +1,11 @@
+customer_id,status,order_total,order_note
+1,Pending,25.98,Extra napkins please,
+2,Completed,18.99,No onions
+3,Pending,34.48,
+4,Cancelled,12.49,Changed my mind
+5,Completed,21.98,Add extra dressing
+6,Pending,9.99,Deliver quickly
+7,Completed,27.98,
+8,Pending,14.99,Need utensils
+9,Completed,7.99,
+10,Pending,24.99,Medium rare
