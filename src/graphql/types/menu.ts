@@ -17,10 +17,17 @@ export const menuTypeDefs = gql`
         quantity: Int!
     }
 
+    type FreeMenuItem {
+        id: BigInt!
+        quantity: Int!
+        menu_item: MenuItem
+    }
+
     extend type Query {
         menu: [MenuGroup]
         menuGroup(id: BigInt!): MenuGroup
         menuItem(id: BigInt!): MenuItem
+        freeMenuItems: [FreeMenuItem]
     }
 
     extend type Mutation {
@@ -55,5 +62,14 @@ export const menuTypeDefs = gql`
         deleteMenuItem(
             id: BigInt!
         ): MenuItem
+
+        addFreeMenuItem(
+            id: BigInt!
+            quantity: Int!
+        ): FreeMenuItem
+
+        deleteFreeMenuItem(
+            id: BigInt!
+        ): FreeMenuItem
     }
 `;

@@ -24,6 +24,14 @@ export const menuResolvers = {
                 where: { id },
             });
         },
+
+        freeMenuItems: async () => {
+            const test = prisma.freeMenuItem.findMany({
+                include: { menu_item: true },
+            });
+
+            return test;
+        },
     },
 
     Mutation: {
@@ -101,13 +109,31 @@ export const menuResolvers = {
                     price,
                     note,
                     menu_group_id,
-                    quantity
+                    quantity,
                 },
             });
         },
 
         deleteMenuItem: async (_: any, { id }: { id: number }) => {
             return prisma.menuItem.delete({
+                where: { id },
+            });
+        },
+
+        addFreeMenuItem: async (
+            _: any,
+            { id, quantity }: { id: number; quantity: number }
+        ) => {
+            return prisma.freeMenuItem.create({
+                data: {
+                    id,
+                    quantity,
+                },
+            });
+        },
+
+        deleteFreeMenuItem: async (_: any, { id }: { id: number }) => {
+            return prisma.freeMenuItem.delete({
                 where: { id },
             });
         },

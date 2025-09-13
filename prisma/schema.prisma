@@ -18,14 +18,15 @@ model MenuGroup {
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model MenuItem {
-  id            BigInt      @id @default(autoincrement())
-  name          String      @unique
-  image_src     String      @unique
-  price         Float       @default(0) @db.Real
-  note          String?     @default("")
+  id            BigInt        @id @default(autoincrement())
+  name          String        @unique
+  image_src     String        @unique
+  price         Float         @default(0) @db.Real
+  note          String?       @default("")
   menu_group_id BigInt
-  quantity      Int         @default(0) @db.SmallInt
-  menu_group    MenuGroup   @relation(fields: [menu_group_id], references: [id])
+  quantity      Int           @default(0) @db.SmallInt
+  FreeMenuItem  FreeMenuItem?
+  menu_group    MenuGroup     @relation(fields: [menu_group_id], references: [id])
   order_items   OrderItem[]
 }
 
@@ -36,7 +37,7 @@ model Customer {
   created_at              DateTime @default(now()) @db.Timestamptz(6)
   first_name              String
   last_name               String
-  country                 String?  @default("\"USA\"")
+  country                 String?  @default("\"United States\"")
   state                   String
   city                    String
   zipcode                 String
@@ -45,20 +46,20 @@ model Customer {
   phone_number            String
   contact_method          String
   newsletter_subscription Boolean
-  orders       Order[]
+  orders                  Order[]
 }
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model Order {
-  id                      BigInt      @id @default(autoincrement())
-  created_at              DateTime    @default(now()) @db.Timestamptz(6)
-  customer_id             BigInt
-  status                  String
-  order_total             Float       @db.Real
-  order_note              String      @default("")
-  customer                Customer    @relation(fields: [customer_id], references: [id])
-  order_items             OrderItem[] 
+  id          BigInt      @id @default(autoincrement())
+  created_at  DateTime    @default(now()) @db.Timestamptz(6)
+  customer_id BigInt
+  status      String
+  order_total Float       @db.Real
+  order_note  String      @default("")
+  customer    Customer    @relation(fields: [customer_id], references: [id])
+  order_items OrderItem[]
 }
 
 model OrderItem {
@@ -70,40 +71,11 @@ model OrderItem {
   quantity     Int      @default(1)
   menu_item    MenuItem @relation(fields: [menu_item_id], references: [id])
   order        Order    @relation(fields: [order_id], references: [id])
-
-  @@unique([order_id, menu_item_id])
 }
 
-/*
-{
-  "firstName": "Huy",
-  "lastName": "Tu",
-  "state": "California",
-  "city": "Garden Grove",
-  "zipcode": "92843",
-  "aptNumber": "Test APT Number"
-  "address": "13221 Hope St",
-  "phoneNumber": "7149099347",
-  "contactMethod": "Text Message",
-  "newsletterSubscription": true,
-  "orders": [{
-    "status": "Completed",
-    "order_total": 192.16,
-    "order_note": "Test",
-    "order_items": [
-      {
-        "menu_item_id": 1,
-        "name": "Test 1",
-        "price": 10.75,
-        "quantity": 2
-      },
-      {
-        "menu_item_id": 2,
-        "name": "Test 2",
-        "price": 14.25,
-        "quantity": 61
-      }
-    ],
-}],
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model FreeMenuItem {
+  id        BigInt   @id @unique @default(autoincrement())
+  quantity  Int      @db.SmallInt
+  menu_item MenuItem @relation(fields: [id], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }
-*/
