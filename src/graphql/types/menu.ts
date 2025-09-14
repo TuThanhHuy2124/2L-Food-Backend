@@ -31,23 +31,14 @@ export const menuTypeDefs = gql`
     }
 
     extend type Mutation {
-        addMenuGroup(
-            name: String!
-        ): MenuGroup
+        addMenuGroup: MenuGroup!
 
         modifyMenuGroup(
             id: BigInt!
             name: String!
         ): MenuGroup
 
-        addMenuItem(
-            name: String!
-            image_src: String!
-            price: Float!
-            note: String!
-            menu_group_id: BigInt!
-            quantity: Int!
-        ): MenuItem
+        addMenuItem(menu_group_id: BigInt): MenuItem!
 
         modifyMenuItem(
             id: BigInt!
@@ -56,7 +47,7 @@ export const menuTypeDefs = gql`
             price: Float
             note: String
             menu_group_id: BigInt
-            quantity: Int!
+            quantity: Int
         ): MenuItem
 
         deleteMenuItem(
