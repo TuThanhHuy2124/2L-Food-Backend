@@ -36,13 +36,7 @@ export const menuResolvers = {
 
     Mutation: {
         addMenuGroup: async () => {
-            return prisma.menuGroup.create({
-                data: {
-                    menu_items: {
-                        create: {},
-                    },
-                },
-            });
+            return prisma.menuGroup.create({});
         },
 
         modifyMenuGroup: async (
@@ -55,10 +49,17 @@ export const menuResolvers = {
             });
         },
 
+        deleteMenuGroup: async (_: any, { id }: { id: number }) => {
+            return prisma.menuGroup.delete({
+                where: { id },
+            });
+        },
+
         addMenuItem: async (
             _: any,
             { menu_group_id }: { menu_group_id: number }
         ) => {
+            console.log(menu_group_id)
             return prisma.menuItem.create({ data: { menu_group_id } });
         },
 

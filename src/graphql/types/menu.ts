@@ -31,14 +31,13 @@ export const menuTypeDefs = gql`
     }
 
     extend type Mutation {
-        addMenuGroup: MenuGroup!
+        addMenuGroup: MenuGroup
 
-        modifyMenuGroup(
-            id: BigInt!
-            name: String!
-        ): MenuGroup
+        modifyMenuGroup(id: BigInt!, name: String!): MenuGroup
 
-        addMenuItem(menu_group_id: BigInt): MenuItem!
+        addMenuItem(menu_group_id: BigInt): MenuItem
+
+        deleteMenuGroup(id: BigInt!): MenuGroup
 
         modifyMenuItem(
             id: BigInt!
@@ -50,17 +49,10 @@ export const menuTypeDefs = gql`
             quantity: Int
         ): MenuItem
 
-        deleteMenuItem(
-            id: BigInt!
-        ): MenuItem
+        deleteMenuItem(id: BigInt!): MenuItem
 
-        addFreeMenuItem(
-            id: BigInt!
-            quantity: Int!
-        ): FreeMenuItem
+        addFreeMenuItem(id: BigInt!, quantity: Int!): FreeMenuItem
 
-        deleteFreeMenuItem(
-            id: BigInt!
-        ): FreeMenuItem
+        deleteFreeMenuItem(id: BigInt!): FreeMenuItem
     }
 `;
