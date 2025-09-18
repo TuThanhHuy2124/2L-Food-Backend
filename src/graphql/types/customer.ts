@@ -36,7 +36,7 @@ export const customerTypeDefs = gql`
             phone_number: String!
             contact_method: String!
             newsletter_subscription: Boolean!
-            orders: [OrderInput]!
+            order: OrderInput!
         ): Customer
 
         addCustomer(
@@ -79,5 +79,5 @@ export type CustomerInput = {
     phone_number: string;
     contact_method: string;
     newsletter_subscription: boolean;
-    orders: Omit<OrderInput, 'customer_id'>[];
+    order: Omit<OrderInput, 'customer_id'>;
 };

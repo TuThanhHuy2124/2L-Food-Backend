@@ -43,10 +43,12 @@ model Customer {
   zipcode                 String
   apt_number              String?  @default("")
   address                 String
-  phone_number            String   @unique
+  phone_number            String   
   contact_method          String
   newsletter_subscription Boolean
   orders                  Order[]
+
+  @@unique([address, phone_number])
 }
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments

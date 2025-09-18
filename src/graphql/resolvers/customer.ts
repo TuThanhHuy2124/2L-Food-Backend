@@ -34,11 +34,26 @@ export const customerResolvers = {
                 phone_number,
                 contact_method,
                 newsletter_subscription,
-                orders,
+                order,
             }: CustomerInput
         ) => {
-            return prisma.customer.create({
-                data: {
+            return prisma.customer.upsert({
+                where: { address, phone_number },
+                update: {
+                    orders: {
+                        create: {
+                            status: order.status,
+                            order_total: order.order_total,
+                            order_note: order.order_note,
+                            order_items: {
+                                create: order.order_items.map((item) => ({
+                                    ...item,
+                                })),
+                            },
+                        },
+                    },
+                },
+                create: {
                     first_name,
                     last_name,
                     state,
@@ -49,7 +64,7 @@ export const customerResolvers = {
                     contact_method,
                     newsletter_subscription,
                     orders: {
-                        create: orders.map((order) => ({
+                        create: {
                             status: order.status,
                             order_total: order.order_total,
                             order_note: order.order_note,
@@ -58,7 +73,7 @@ export const customerResolvers = {
                                     ...item,
                                 })),
                             },
-                        })),
+                        },
                     },
                 },
                 include: { orders: { include: { order_items: true } } },
