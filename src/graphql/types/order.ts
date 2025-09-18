@@ -9,6 +9,7 @@ export const orderTypeDefs = gql`
         order_total: Float!
         order_note: String!
         order_items: [OrderItem]!
+        customer: Customer!
     }
 
     type OrderItem {

@@ -166,7 +166,7 @@ const main = async () => {
     result.map((menu_item) =>
         uploadImage(
             "menu_item",
-            "./default.png",
+            "./prisma/seed/default.png",
             `${menu_item.id}.png`
         )
     );

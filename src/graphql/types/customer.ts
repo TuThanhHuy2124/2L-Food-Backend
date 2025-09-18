@@ -3,7 +3,7 @@ import { OrderInput } from "./order";
 
 export const customerTypeDefs = gql`
     type Customer {
-        id: ID!
+        id: BigInt!
         created_at: DateTime!
         first_name: String!
         last_name: String!
@@ -21,7 +21,7 @@ export const customerTypeDefs = gql`
 
     extend type Query {
         customers: [Customer]
-        customer(id: ID!): Customer
+        customer(id: BigInt!): Customer
     }
 
     extend type Mutation {
@@ -53,7 +53,7 @@ export const customerTypeDefs = gql`
         ): Customer
 
         modifyCustomer(
-            id: ID!
+            id: BigInt!
             first_name: String
             last_name: String
             country: String

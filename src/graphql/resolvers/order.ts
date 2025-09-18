@@ -7,7 +7,7 @@ export const orderResolvers = {
 
     Query: {
         orders: async () => {
-            return prisma.order.findMany();
+            return prisma.order.findMany({ include: { customer: true } });
         },
 
         order: async (_: any, { id }: { id: number }) => {
