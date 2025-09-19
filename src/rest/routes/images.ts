@@ -13,10 +13,25 @@ const renameFile = (id: number, mimetype: string) => {
     return `${id}_${new Date().getTime()}.${type}`;
 };
 
+router.get("/carousel", async (req, res) => {
+    try {
+        const images = (await supabase.storage.from("images").list("carousel"))
+            .data;
+
+        return res
+            .status(200)
+            .json({ image_srcs: images?.map((image) => image.name) });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: "Download failed" });
+    }
+});
+
 router.post("/menu_item", upload.single("image"), async (req, res) => {
     try {
         const file = req.file as Express.Multer.File | undefined;
         const id = Number(req.body.id);
+        console.log(file, id);
 
         if (!file) return res.status(400).json({ error: "No file uploaded" });
 

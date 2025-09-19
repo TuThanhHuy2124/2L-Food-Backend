@@ -15,7 +15,7 @@ export const orderTypeDefs = gql`
     type OrderItem {
         id: BigInt!
         order_id: BigInt!
-        menu_item_id: BigInt!
+        menu_item_id: BigInt
         name: String!
         price: Float!
         quantity: Int!

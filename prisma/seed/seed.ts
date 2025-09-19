@@ -137,10 +137,18 @@ const main = async () => {
     result.map((menu_item) =>
         uploadExistingImage(
             "menu_item",
-            "./prisma/seed/default.png",
+            "./prisma/seed/menu_item.png",
             `${menu_item.id}.png`
         )
     );
+
+    for (let i = 1; i < 6; i++) {
+        uploadExistingImage(
+            "carousel",
+            "./prisma/seed/carousel.png",
+            `${i}.png`
+        )
+    }
 };
 
 main();
