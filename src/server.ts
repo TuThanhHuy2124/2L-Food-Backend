@@ -8,7 +8,7 @@ app.use(cors());
 app.use(express.json());
 
 // REST API
-// app.use("/api", restRouter);
+app.use("/", restRouter);
 
 // GraphQL API
 const startGraphQL = async () => {

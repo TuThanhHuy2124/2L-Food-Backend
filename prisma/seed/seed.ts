@@ -1,37 +1,7 @@
 import { MenuGroup, MenuItem, Prisma, PrismaClient } from "@prisma/client";
-import { createClient } from "@supabase/supabase-js";
-import fs from "fs";
+import { supabase, uploadExistingImage } from "../../src/supabase";
 
 const client = new PrismaClient();
-const supabase = createClient(
-    process.env.SUPABASE_URL ?? "",
-    process.env.SUPABASE_SERVICE_ROLE_KEY ?? ""
-);
-
-export async function uploadImage(
-    location: "menu_item" | "carousel",
-    local: string,
-    name: string
-) {
-    const fsFile = fs.readFileSync(local);
-    const blob = new Blob([fsFile]);
-    const file = new File([blob], name);
-
-    const { data, error } = await supabase.storage
-        .from("images")
-        .upload(`${location}/${file.name}`, file, {
-            cacheControl: "3600",
-            upsert: false,
-        });
-
-    if (error) {
-        console.error(error);
-        return null;
-    }
-
-    console.log("Uploaded:", data);
-    return data;
-}
 
 const getMenuGroup = (): Prisma.MenuGroupCreateInput[] => [
     { name: "Chả & Nem" },
@@ -151,20 +121,21 @@ const main = async () => {
         )
     );
 
-    
     await supabase.storage.createBucket("images", {
         public: true,
     });
-    
-    const result = await Promise.all(menu_items.map((menu_item) =>
-        client.menuItem.update({
-            where: { id: menu_item.id },
-            data: { image_src: `${menu_item.id}.png` },
-        })
-    ));
+
+    const result = await Promise.all(
+        menu_items.map((menu_item) =>
+            client.menuItem.update({
+                where: { id: menu_item.id },
+                data: { image_src: `${menu_item.id}.png` },
+            })
+        )
+    );
 
     result.map((menu_item) =>
-        uploadImage(
+        uploadExistingImage(
             "menu_item",
             "./prisma/seed/default.png",
             `${menu_item.id}.png`
