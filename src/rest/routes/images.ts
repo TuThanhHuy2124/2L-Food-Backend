@@ -27,6 +27,55 @@ router.get("/carousel", async (req, res) => {
     }
 });
 
+router.post("/carousel", upload.single("image"), async (req, res) => {
+    try {
+        const file = req.file as Express.Multer.File | undefined;
+        console.log(file);
+
+        if (!file) return res.status(400).json({ error: "No file uploaded" });
+
+        const fileName = renameFile(new Date().getTime(), file.mimetype);
+        const filePath = `carousel/${fileName}`;
+
+        const { error } = await supabase.storage
+            .from("images")
+            .upload(filePath, file.buffer, {
+                upsert: true,
+                contentType: file.mimetype,
+            });
+
+        if (error) {
+            console.log(error);
+            return res.status(500).json({ error: error.message });
+        }
+
+        return res.status(200).json({ image_src: fileName });
+    } catch (err: any) {
+        console.error(err);
+        res.status(500).json({ error: "Upload failed" });
+    }
+});
+
+router.delete("/carousel", async (req, res) => {
+    try {
+        const name = req.body.name as string;
+
+        const { error } = await supabase.storage
+            .from("images")
+            .remove(["carousel/" + name]);
+        
+        if (error) {
+            console.log(error);
+            return res.status(500).json({ error: error.message });
+        }
+
+        return res.status(200).json({ image_src: name });
+    } catch (err: any) {
+        console.error(err);
+        res.status(500).json({ error: "Upload failed" });
+    }
+});
+
 router.post("/menu_item", upload.single("image"), async (req, res) => {
     try {
         const file = req.file as Express.Multer.File | undefined;

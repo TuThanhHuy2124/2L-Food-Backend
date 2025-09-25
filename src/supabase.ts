@@ -19,13 +19,12 @@ export async function uploadExistingImage(
     local: string,
     name: string
 ) {
-    const fsFile = fs.readFileSync(local);
-    const blob = new Blob([fsFile]);
-    const file = new File([blob], name);
+    const fileBuffer = fs.readFileSync(local);
 
     const { data, error } = await supabase.storage
         .from("images")
-        .upload(`${location}/${file.name}`, file, {
+        .upload(`${location}/${name}`, fileBuffer, {
+            contentType: "image/png",
             cacheControl: "3600",
             upsert: false,
         });

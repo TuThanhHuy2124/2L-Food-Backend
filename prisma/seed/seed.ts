@@ -146,7 +146,7 @@ const main = async () => {
         uploadExistingImage(
             "carousel",
             "./prisma/seed/carousel.png",
-            `${i}.png`
+            `${new Date().getTime()}.png`
         )
     }
 };
